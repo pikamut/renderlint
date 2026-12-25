@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Gradient blend fail</title>
+  <style>
+    html, body { margin: 0; background: #111; }
+    .banner {
+      margin: 48px auto;
+      width: min(720px, 92vw);
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(90deg, #111111 0%, #f4f4f4 50%, #111111 100%);
+    }
+    p {
+      margin: 0;
+      color: #ffffff;
+      font: 600 28px/1.2 system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <p id="blend-label">Mid-blend contrast drop</p>
+  </div>
+</body>
+</html>

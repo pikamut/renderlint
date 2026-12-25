@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Clean page</title>
+  <style>
+    html, body { margin: 0; background: #0f172a; color: #f8fafc; font: 16px/1.5 system-ui, sans-serif; }
+    .hero {
+      min-height: 280px;
+      background:
+        linear-gradient(rgba(2, 6, 23, 0.72), rgba(2, 6, 23, 0.72)),
+        url("./bright-hero.png") center / cover no-repeat,
+        #1e293b;
+      display: flex;
+      align-items: center;
+      padding: 32px;
+    }
+    h1 { margin: 0; font-size: 36px; line-height: 1.25; color: #ffffff; }
+    main { padding: 24px 32px 48px; max-width: 720px; }
+    p { color: #e2e8f0; }
+    .ellipsis {
+      width: 220px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #f8fafc;
+    }
+    button, a.cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 16px;
+      margin-right: 8px;
+      border: 0;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #0f172a;
+      font: 600 16px/1 system-ui, sans-serif;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <h1 id="clean-title">Readable title on a dark scrim</h1>
+  </section>
+  <main>
+    <p>Body copy sits on a solid dark background with a contrast ratio well above 4.5:1.</p>
+    <p class="ellipsis" id="truncated">This sentence is intentionally truncated with ellipsis and must not fail.</p>
+    <p>
+      <button id="save" type="button">Save</button>
+      <a class="cta" href="#clean-title">Continue</a>
+    </p>
+  </main>
+</body>
+</html>
