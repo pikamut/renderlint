@@ -3,7 +3,7 @@ import { mkdtemp, readFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { audit } from "../../dist/audit.js";
+import { audit } from "../../src/audit.js";
 import { fixtureUrl, runCli } from "../helpers.js";
 
 const desktop = [{ width: 1280, height: 800, label: "1280x800" }];

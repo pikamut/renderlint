@@ -44,18 +44,26 @@ runs:
         npm run build
     - name: Run renderlint
       shell: bash
+      env:
+        RENDERLINT_URL: ${{ inputs.url }}
+        RENDERLINT_OUT: ${{ inputs.out }}
+        RENDERLINT_VIEWPORTS: ${{ inputs.viewports }}
+        RENDERLINT_STRICT: ${{ inputs.strict }}
+        RENDERLINT_RULES: ${{ inputs.rules }}
+        RENDERLINT_BASELINE: ${{ inputs.baseline }}
+        RENDERLINT_ACTION_PATH: ${{ github.action_path }}
       run: |
-        args=( "${{ inputs.url }}" --out "${{ inputs.out }}" --viewports "${{ inputs.viewports }}" )
-        if [ "${{ inputs.strict }}" = "true" ]; then
+        args=( "$RENDERLINT_URL" --out "$RENDERLINT_OUT" --viewports "$RENDERLINT_VIEWPORTS" )
+        if [ "$RENDERLINT_STRICT" = "true" ]; then
           args+=( --strict )
         fi
-        if [ -n "${{ inputs.rules }}" ]; then
-          args+=( --rules "${{ inputs.rules }}" )
+        if [ -n "$RENDERLINT_RULES" ]; then
+          args+=( --rules "$RENDERLINT_RULES" )
         fi
-        if [ -n "${{ inputs.baseline }}" ]; then
-          args+=( --baseline "${{ inputs.baseline }}" )
+        if [ -n "$RENDERLINT_BASELINE" ]; then
+          args+=( --baseline "$RENDERLINT_BASELINE" )
         fi
-        node "${{ github.action_path }}/dist/cli.js" "${args[@]}"
+        node "$RENDERLINT_ACTION_PATH/dist/cli.js" "${args[@]}"
     - name: Upload renderlint report
       if: always()
       uses: actions/upload-artifact@v4

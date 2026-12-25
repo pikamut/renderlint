@@ -123,6 +123,15 @@ async function auditViewport(
     viewport: { width: viewport.width, height: viewport.height },
     deviceScaleFactor: 1,
   });
+  // tsx/esbuild keepNames injects __name() into serialized page.evaluate functions.
+  await context.addInitScript(() => {
+    const g = globalThis as typeof globalThis & {
+      __name?: (target: unknown, _name?: string) => unknown;
+    };
+    if (typeof g.__name !== "function") {
+      g.__name = (target) => target;
+    }
+  });
   const page = await context.newPage();
   try {
     await loadPage(page, url);
