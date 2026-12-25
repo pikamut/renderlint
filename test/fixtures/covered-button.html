@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Covered button</title>
+  <style>
+    body { margin: 40px; font: 16px/1.4 system-ui, sans-serif; }
+    .wrap { position: relative; width: 220px; height: 64px; }
+    button {
+      width: 220px;
+      height: 48px;
+      font: inherit;
+    }
+    .veil {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <button id="save" type="button">Save changes</button>
+    <div class="veil" id="veil"></div>
+  </div>
+</body>
+</html>

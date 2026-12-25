@@ -1,0 +1,73 @@
+name: renderlint
+description: Deterministic UI/UX pre-ship QA with painted-pixel contrast and layout checks.
+author: Mustafa Bohra
+branding:
+  icon: check-circle
+  color: red
+inputs:
+  url:
+    description: Page URL to audit (http, https, or file)
+    required: true
+  viewports:
+    description: Comma-separated WIDTHxHEIGHT viewports
+    required: false
+    default: "375x812,1280x800"
+  strict:
+    description: Treat warnings as failures
+    required: false
+    default: "false"
+  out:
+    description: Output directory for annotated screenshots and HTML report
+    required: false
+    default: renderlint-report
+  rules:
+    description: Optional comma-separated rule ids
+    required: false
+    default: ""
+  baseline:
+    description: Optional baseline JSON path
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Setup Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+    - name: Install renderlint
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: |
+        npm ci
+        npx playwright install --with-deps chromium
+        npm run build
+    - name: Run renderlint
+      shell: bash
+      env:
+        RENDERLINT_URL: ${{ inputs.url }}
+        RENDERLINT_OUT: ${{ inputs.out }}
+        RENDERLINT_VIEWPORTS: ${{ inputs.viewports }}
+        RENDERLINT_STRICT: ${{ inputs.strict }}
+        RENDERLINT_RULES: ${{ inputs.rules }}
+        RENDERLINT_BASELINE: ${{ inputs.baseline }}
+        RENDERLINT_ACTION_PATH: ${{ github.action_path }}
+      run: |
+        args=( "$RENDERLINT_URL" --out "$RENDERLINT_OUT" --viewports "$RENDERLINT_VIEWPORTS" )
+        if [ "$RENDERLINT_STRICT" = "true" ]; then
+          args+=( --strict )
+        fi
+        if [ -n "$RENDERLINT_RULES" ]; then
+          args+=( --rules "$RENDERLINT_RULES" )
+        fi
+        if [ -n "$RENDERLINT_BASELINE" ]; then
+          args+=( --baseline "$RENDERLINT_BASELINE" )
+        fi
+        node "$RENDERLINT_ACTION_PATH/dist/cli.js" "${args[@]}"
+    - name: Upload renderlint report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: renderlint-report
+        path: ${{ inputs.out }}
+        if-no-files-found: warn

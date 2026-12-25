@@ -1,0 +1,61 @@
+{
+  "name": "renderlint",
+  "version": "0.1.0",
+  "description": "Deterministic, zero-LLM UI/UX pre-ship QA: painted-pixel contrast, clipped glyphs, overlap, overflow, and hit-testing.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Mustafa Bohra",
+  "bin": {
+    "renderlint": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "action.yml",
+    "README.md",
+    "LICENSE",
+    "CONTRIBUTING.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"import('node:fs').then(fs => fs.chmodSync('dist/cli.js', 0o755))\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "npm run build && node --import tsx --test --test-concurrency=1 test/unit/*.test.ts test/integration/*.test.ts",
+    "lint": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit"
+  },
+  "keywords": [
+    "qa",
+    "a11y",
+    "contrast",
+    "playwright",
+    "cli",
+    "mcp",
+    "ui",
+    "ux"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pikamut/renderlint.git"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@types/pngjs": "^6.0.5",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
