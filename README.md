@@ -9,8 +9,8 @@ No LLM. No API key. No baseline image required.
 ## Quickstart
 
 ```bash
-npx renderlint https://example.com
-npx renderlint ./page.html --out ./renderlint-report
+npx @pikamut/renderlint https://example.com
+npx @pikamut/renderlint ./page.html --out ./renderlint-report
 ```
 
 Default viewports are `375x812` and `1280x800`. Exit `0` means pass, `1` means error findings, `2` means the run itself failed.
@@ -47,8 +47,8 @@ renderlint <url> [--out dir] [--json] [--strict]
 Adopt incrementally:
 
 ```bash
-npx renderlint https://preview.example --baseline renderlint.baseline.json --update-baseline
-npx renderlint https://preview.example --baseline renderlint.baseline.json
+npx @pikamut/renderlint https://preview.example --baseline renderlint.baseline.json --update-baseline
+npx @pikamut/renderlint https://preview.example --baseline renderlint.baseline.json
 ```
 
 Fingerprints are `rule|selector|viewport`. Known findings are ignored until you refresh the baseline.
@@ -56,7 +56,7 @@ Fingerprints are `rule|selector|viewport`. Known findings are ignored until you 
 ## MCP server
 
 ```bash
-npx renderlint mcp
+npx @pikamut/renderlint mcp
 ```
 
 Tools: `list_rules`, `audit_page`.
@@ -68,7 +68,7 @@ Cursor (`.cursor/mcp.json`):
   "mcpServers": {
     "renderlint": {
       "command": "npx",
-      "args": ["-y", "renderlint", "mcp"]
+      "args": ["-y", "@pikamut/renderlint", "mcp"]
     }
   }
 }
@@ -77,7 +77,7 @@ Cursor (`.cursor/mcp.json`):
 Claude Code:
 
 ```bash
-claude mcp add renderlint -- npx -y renderlint mcp
+claude mcp add renderlint -- npx -y @pikamut/renderlint mcp
 ```
 
 Codex (`~/.codex/config.toml`):
@@ -85,7 +85,7 @@ Codex (`~/.codex/config.toml`):
 ```toml
 [mcp_servers.renderlint]
 command = "npx"
-args = ["-y", "renderlint", "mcp"]
+args = ["-y", "@pikamut/renderlint", "mcp"]
 ```
 
 `audit_page` accepts `url`, optional `viewports`, `rules`, `strict`, and `includeScreenshot` (default true). The response includes structured findings and annotated PNG image blocks so an agent can patch CSS and re-run.
@@ -93,7 +93,7 @@ args = ["-y", "renderlint", "mcp"]
 ## GitHub Action
 
 ```yaml
-- uses: pikamut/renderlint@v0.1.0
+- uses: pikamut/renderlint@v0.1.1
   with:
     url: https://preview.example
     viewports: 375x812,1280x800
