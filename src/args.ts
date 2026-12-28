@@ -111,7 +111,7 @@ export function parseArgv(argv: string[]): CliArgs {
   }
 
   if (!url) {
-    throw new RenderlintError("A URL is required. Example: npx renderlint https://example.com");
+    throw new RenderlintError("A URL is required. Example: npx @pikamut/renderlint https://example.com");
   }
   if (updateBaseline && !baselinePath) {
     throw new RenderlintError("--update-baseline requires --baseline <path>.");

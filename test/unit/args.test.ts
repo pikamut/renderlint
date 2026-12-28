@@ -35,4 +35,13 @@ describe("cli args", () => {
       RenderlintError,
     );
   });
+
+  it("asks for a URL with the scoped npx example", () => {
+    assert.throws(
+      () => parseArgv(["node", "cli", "--json"]),
+      (err: unknown) =>
+        err instanceof RenderlintError &&
+        err.message === "A URL is required. Example: npx @pikamut/renderlint https://example.com",
+    );
+  });
 });

@@ -1,12 +1,12 @@
 {
-  "name": "renderlint",
-  "version": "0.1.0",
+  "name": "@pikamut/renderlint",
+  "version": "0.1.1",
   "description": "Deterministic, zero-LLM UI/UX pre-ship QA: painted-pixel contrast, clipped glyphs, overlap, overflow, and hit-testing.",
   "type": "module",
   "license": "MIT",
   "author": "Mustafa Bohra",
   "bin": {
-    "renderlint": "./dist/cli.js"
+    "renderlint": "dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -44,7 +44,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/pikamut/renderlint.git"
+    "url": "git+https://github.com/pikamut/renderlint.git"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
