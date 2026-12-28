@@ -41,12 +41,17 @@ export function samplePaintedContrast(
 ): ContrastSample | null {
   const fgParsed = parseCssColor(run.color);
   if (!fgParsed || fgParsed.a === 0) return null;
+  const opacity = Number.isFinite(run.opacity) ? Math.max(0, Math.min(1, run.opacity)) : 1;
+  const fg: Rgba = { ...fgParsed, a: fgParsed.a * opacity };
+  if (fg.a === 0) return null;
 
   const ratios: number[] = [];
   const worstPixels: Array<{ ratio: number; color: Rgba }> = [];
 
   for (const rect of run.rects) {
-    sampleRect(png, rect, fgParsed, ratios, worstPixels);
+    const clipped = clipSampleRect(rect, run.elementRect);
+    if (!clipped) continue;
+    sampleRect(png, clipped, fg, ratios, worstPixels);
   }
   if (ratios.length < 4) return null;
 
@@ -66,11 +71,23 @@ export function samplePaintedContrast(
   return {
     ratio,
     required,
-    foreground: toHex(fgParsed.a < 1 ? composite(fgParsed, avg) : fgParsed),
+    foreground: toHex(fg.a < 1 ? composite(fg, avg) : fg),
     background: toHex(avg),
     sampledPixels: ratios.length,
     largeText: required === 3,
   };
+}
+
+function clipSampleRect(rect: Rect, elementRect: Rect | undefined): Rect | null {
+  if (!elementRect) return rect;
+  const x = Math.max(rect.x, elementRect.x);
+  const y = Math.max(rect.y, elementRect.y);
+  const right = Math.min(rect.x + rect.width, elementRect.x + elementRect.width);
+  const bottom = Math.min(rect.y + rect.height, elementRect.y + elementRect.height);
+  const width = right - x;
+  const height = bottom - y;
+  if (width < 1 || height < 1) return null;
+  return { x, y, width, height };
 }
 
 function sampleRect(

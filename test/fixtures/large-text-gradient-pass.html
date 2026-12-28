@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Large text gradient pass</title>
+  <style>
+    html, body { margin: 0; background: #111; }
+    .banner {
+      margin: 48px auto;
+      width: min(720px, 92vw);
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(90deg, #828282 0%, #909090 100%);
+    }
+    p {
+      margin: 0;
+      color: #ffffff;
+      font: 700 20px/1.2 system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <p id="large-gradient-label">Large bold label</p>
+  </div>
+</body>
+</html>

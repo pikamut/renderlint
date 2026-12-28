@@ -16,6 +16,8 @@ export interface CollectedTextRun {
   textOverflow: string;
   webkitLineClamp: string;
   clipRect: Rect | null;
+  elementRect: Rect;
+  opacity: number;
   intentionalTruncate: boolean;
 }
 
@@ -117,6 +119,17 @@ export function collectPage(): PageCollection {
     return false;
   };
 
+  const cumulativeOpacity = (el: Element): number => {
+    let opacity = 1;
+    let node: Element | null = el;
+    while (node && node.nodeType === 1) {
+      const value = Number(getComputedStyle(node).opacity);
+      if (Number.isFinite(value)) opacity *= value;
+      node = node.parentElement;
+    }
+    return opacity;
+  };
+
   const overflowClips = (value: string): boolean =>
     value === "hidden" || value === "clip" || value === "scroll" || value === "auto";
 
@@ -192,6 +205,8 @@ export function collectPage(): PageCollection {
       textOverflow: style.textOverflow,
       webkitLineClamp: style.getPropertyValue("-webkit-line-clamp") || "none",
       clipRect: clip ? toDocRect(clip.rect) : null,
+      elementRect: toDocRect(parent.getBoundingClientRect()),
+      opacity: cumulativeOpacity(parent),
       intentionalTruncate: intentionalTruncate(parent),
     });
   }
