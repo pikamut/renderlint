@@ -34,6 +34,98 @@ describe("fixture audits", () => {
     assert.ok(result.findings.some((f) => f.rule === "painted-contrast"));
   });
 
+  it("passes white text over a bright photo behind a dark pseudo-element scrim", async () => {
+    const result = await audit({
+      url: fixtureUrl("photo-scrim-pass.html"),
+      viewports: desktop,
+      rules: ["painted-contrast"],
+      includeScreenshot: false,
+    });
+    assert.equal(result.findings.length, 0, JSON.stringify(result.findings, null, 2));
+  });
+
+  it("passes white text over a bright photo behind a sibling rgba overlay", async () => {
+    const result = await audit({
+      url: fixtureUrl("rgba-overlay-pass.html"),
+      viewports: desktop,
+      rules: ["painted-contrast"],
+      includeScreenshot: false,
+    });
+    assert.equal(result.findings.length, 0, JSON.stringify(result.findings, null, 2));
+  });
+
+  it("passes text on a solid pill over a photo", async () => {
+    const result = await audit({
+      url: fixtureUrl("photo-pill-pass.html"),
+      viewports: desktop,
+      rules: ["painted-contrast"],
+      includeScreenshot: false,
+    });
+    assert.equal(result.findings.length, 0, JSON.stringify(result.findings, null, 2));
+  });
+
+  it("passes a tight solid badge whose range box extends past the painted background", async () => {
+    const result = await audit({
+      url: fixtureUrl("photo-pill-tight-pass.html"),
+      viewports: desktop,
+      rules: ["painted-contrast"],
+      includeScreenshot: false,
+    });
+    assert.equal(result.findings.length, 0, JSON.stringify(result.findings, null, 2));
+  });
+
+  it("passes large bold text at 3:1 or better over a mid-gray gradient", async () => {
+    const result = await audit({
+      url: fixtureUrl("large-text-gradient-pass.html"),
+      viewports: desktop,
+      rules: ["painted-contrast"],
+      includeScreenshot: false,
+    });
+    assert.equal(result.findings.length, 0, JSON.stringify(result.findings, null, 2));
+  });
+
+  it("flags light text on a weak semi-transparent scrim", async () => {
+    const result = await audit({
+      url: fixtureUrl("weak-scrim-fail.html"),
+      viewports: desktop,
+      rules: ["painted-contrast"],
+      includeScreenshot: false,
+    });
+    const hit = result.findings.find((f) => f.rule === "painted-contrast");
+    assert.ok(hit, `expected painted-contrast, got ${JSON.stringify(result.findings)}`);
+    assert.match(hit!.selector, /weak-scrim-title|h1/);
+    const ratio = Number(String(hit!.measured).replace(":1", ""));
+    assert.ok(ratio < 3, `expected failing ratio, got ${hit!.measured}`);
+  });
+
+  it("flags white text on a faded background photo", async () => {
+    const result = await audit({
+      url: fixtureUrl("faded-photo-fail.html"),
+      viewports: desktop,
+      rules: ["painted-contrast"],
+      includeScreenshot: false,
+    });
+    const hit = result.findings.find((f) => f.rule === "painted-contrast");
+    assert.ok(hit, `expected painted-contrast, got ${JSON.stringify(result.findings)}`);
+    assert.match(hit!.selector, /faded-photo-title|h1/);
+    const ratio = Number(String(hit!.measured).replace(":1", ""));
+    assert.ok(ratio < 3, `expected failing ratio, got ${hit!.measured}`);
+  });
+
+  it("flags text whose CSS opacity drops contrast below 4.5:1", async () => {
+    const result = await audit({
+      url: fixtureUrl("opacity-text-fail.html"),
+      viewports: desktop,
+      rules: ["painted-contrast"],
+      includeScreenshot: false,
+    });
+    const hit = result.findings.find((f) => f.rule === "painted-contrast");
+    assert.ok(hit, `expected painted-contrast, got ${JSON.stringify(result.findings)}`);
+    assert.match(hit!.selector, /faded-copy|p/);
+    const ratio = Number(String(hit!.measured).replace(":1", ""));
+    assert.ok(ratio < 4.5, `expected failing ratio, got ${hit!.measured}`);
+  });
+
   it("catches clipped descenders", async () => {
     const result = await audit({
       url: fixtureUrl("clipped-descender.html"),

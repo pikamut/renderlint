@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>RGBA overlay pass</title>
+  <style>
+    html, body { margin: 0; padding: 0; }
+    .hero {
+      position: relative;
+      min-height: 420px;
+      background:
+        url("./bright-hero.png") center / cover no-repeat,
+        #efe08a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+    }
+    h1 {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: #ffffff;
+      font: 700 42px/1.15 Georgia, serif;
+      text-align: center;
+      max-width: 16ch;
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="scrim" aria-hidden="true"></div>
+    <h1 id="rgba-scrim-title">Readable title on a dark overlay</h1>
+  </section>
+</body>
+</html>
