@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Clipped descender line-clamp ignored</title>
+  <style>
+    body {
+      margin: 40px;
+      background: #fff;
+      color: #111;
+      font-family: "Liberation Serif", "Times New Roman", Times, serif;
+    }
+    p.clamp {
+      width: 200px;
+      margin: 0;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+  <p class="clamp" id="clamped-copy">gypsy jumping quickly over lazy typography with extra words that wrap</p>
+</body>
+</html>

@@ -139,6 +139,129 @@ describe("fixture audits", () => {
     );
   });
 
+  it("catches descenders clipped by a tight overflow-hidden button pill", async () => {
+    const result = await audit({
+      url: fixtureUrl("clipped-descender-button-fail.html"),
+      viewports: desktop,
+      rules: ["clipped-descender"],
+      includeScreenshot: false,
+    });
+    const hit = result.findings.find((f) => f.rule === "clipped-descender");
+    assert.ok(hit, `expected clipped-descender, got ${JSON.stringify(result.findings)}`);
+    assert.match(hit!.selector, /tight-pill|button/);
+  });
+
+  it("catches a heading with line-height below 1 inside an overflow-hidden card", async () => {
+    const result = await audit({
+      url: fixtureUrl("clipped-descender-heading-card-fail.html"),
+      viewports: desktop,
+      rules: ["clipped-descender"],
+      includeScreenshot: false,
+    });
+    const hit = result.findings.find((f) => f.rule === "clipped-descender");
+    assert.ok(hit, `expected clipped-descender, got ${JSON.stringify(result.findings)}`);
+    assert.match(hit!.selector, /tight-heading|h1/);
+  });
+
+  it("catches descenders clipped by an overflow:clip ancestor", async () => {
+    const result = await audit({
+      url: fixtureUrl("clipped-descender-overflow-clip-fail.html"),
+      viewports: desktop,
+      rules: ["clipped-descender"],
+      includeScreenshot: false,
+    });
+    const hit = result.findings.find((f) => f.rule === "clipped-descender");
+    assert.ok(hit, `expected clipped-descender, got ${JSON.stringify(result.findings)}`);
+    assert.match(hit!.selector, /clipped-heading|h1/);
+  });
+
+  it("passes the same descender text with adequate line-height and padding", async () => {
+    const result = await audit({
+      url: fixtureUrl("clipped-descender-adequate-pass.html"),
+      viewports: desktop,
+      rules: ["clipped-descender"],
+      includeScreenshot: false,
+    });
+    assert.equal(result.findings.length, 0, JSON.stringify(result.findings, null, 2));
+  });
+
+  it("ignores single-line text-overflow ellipsis", async () => {
+    const result = await audit({
+      url: fixtureUrl("clipped-descender-ellipsis-pass.html"),
+      viewports: desktop,
+      rules: ["clipped-descender"],
+      includeScreenshot: false,
+    });
+    assert.equal(result.findings.length, 0, JSON.stringify(result.findings, null, 2));
+  });
+
+  it("ignores multi-line -webkit-line-clamp truncation", async () => {
+    const result = await audit({
+      url: fixtureUrl("clipped-descender-line-clamp-pass.html"),
+      viewports: desktop,
+      rules: ["clipped-descender"],
+      includeScreenshot: false,
+    });
+    assert.equal(result.findings.length, 0, JSON.stringify(result.findings, null, 2));
+  });
+
+  it("does not flag tight overflow-hidden text that has no descenders", async () => {
+    const result = await audit({
+      url: fixtureUrl("clipped-descender-no-descenders-pass.html"),
+      viewports: desktop,
+      rules: ["clipped-descender"],
+      includeScreenshot: false,
+    });
+    assert.equal(result.findings.length, 0, JSON.stringify(result.findings, null, 2));
+  });
+
+  it("passes large display type with descenders and enough room", async () => {
+    const result = await audit({
+      url: fixtureUrl("clipped-descender-display-pass.html"),
+      viewports: desktop,
+      rules: ["clipped-descender"],
+      includeScreenshot: false,
+    });
+    assert.equal(result.findings.length, 0, JSON.stringify(result.findings, null, 2));
+  });
+
+  it("catches tight clipped descenders with Liberation Sans and system-ui", async () => {
+    const result = await audit({
+      url: fixtureUrl("clipped-descender-fonts-fail.html"),
+      viewports: desktop,
+      rules: ["clipped-descender"],
+      includeScreenshot: false,
+    });
+    assert.ok(
+      result.findings.some((f) => /liberation-heading/.test(f.selector)),
+      JSON.stringify(result.findings),
+    );
+    assert.ok(
+      result.findings.some((f) => /system-heading/.test(f.selector)),
+      JSON.stringify(result.findings),
+    );
+  });
+
+  it("does not flag descenders when only overflow-x clips", async () => {
+    const result = await audit({
+      url: fixtureUrl("clipped-descender-overflow-x-pass.html"),
+      viewports: desktop,
+      rules: ["clipped-descender"],
+      includeScreenshot: false,
+    });
+    assert.equal(result.findings.length, 0, JSON.stringify(result.findings, null, 2));
+  });
+
+  it("does not treat clip-path as a clipped-descender clipping ancestor", async () => {
+    const result = await audit({
+      url: fixtureUrl("clipped-descender-clip-path.html"),
+      viewports: desktop,
+      rules: ["clipped-descender"],
+      includeScreenshot: false,
+    });
+    assert.equal(result.findings.length, 0, JSON.stringify(result.findings, null, 2));
+  });
+
   it("catches text overlap", async () => {
     const result = await audit({
       url: fixtureUrl("text-overlap.html"),

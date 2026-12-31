@@ -133,6 +133,8 @@ export function collectPage(): PageCollection {
   const overflowClips = (value: string): boolean =>
     value === "hidden" || value === "clip" || value === "scroll" || value === "auto";
 
+  const overflowClipsY = (style: CSSStyleDeclaration): boolean => overflowClips(style.overflowY);
+
   const intentionalTruncate = (el: Element): boolean => {
     let node: Element | null = el;
     while (node && node.nodeType === 1) {
@@ -153,6 +155,20 @@ export function collectPage(): PageCollection {
       const oy = style.overflowY;
       if (overflowClips(ox) || overflowClips(oy) || overflowClips(style.overflow)) {
         return { el: node, rect: node.getBoundingClientRect(), overflowX: ox, overflowY: oy };
+      }
+      node = node.parentElement;
+    }
+    return null;
+  };
+
+  // Descenders clip on the block axis. overflow-x: clip with overflow-y: visible
+  // must not treat the element box as a vertical clip.
+  const verticalClippingAncestor = (el: Element): { el: Element; rect: DOMRect } | null => {
+    let node: Element | null = el;
+    while (node && node.nodeType === 1) {
+      const style = getComputedStyle(node);
+      if (overflowClipsY(style)) {
+        return { el: node, rect: node.getBoundingClientRect() };
       }
       node = node.parentElement;
     }
@@ -188,7 +204,7 @@ export function collectPage(): PageCollection {
     }
 
     const style = getComputedStyle(parent);
-    const clip = clippingAncestor(parent);
+    const clip = verticalClippingAncestor(parent);
     textRuns.push({
       id: `t${textIndex++}`,
       selector: selectorFor(parent),
