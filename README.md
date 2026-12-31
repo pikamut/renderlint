@@ -20,7 +20,7 @@ Default viewports are `375x812` and `1280x800`. Exit `0` means pass, `1` means e
 | Rule | Default | What it measures |
 | --- | --- | --- |
 | `painted-contrast` | error | WCAG 2.1 contrast of each text run against the 10th-percentile worst painted pixels behind the text, clipped to the element box. Threshold 4.5:1, or 3.0:1 for large text (≥24px, or ≥18.66px bold). |
-| `clipped-descender` | error | Canvas `measureText` ink bounds vs the line box and `overflow: hidden/clip` ancestors. Ignores ellipsis and line-clamp. |
+| `clipped-descender` | error | Canvas `measureText` ink bounds vs the line box and `overflow-y: hidden/clip` ancestors. Ignores ellipsis and line-clamp. Coverage is overflow clipping; `clip-path` is outside this rule. |
 | `text-overlap` | error | Intersection of Range client rects from distinct text nodes. |
 | `horizontal-overflow` | error | `documentElement.scrollWidth` vs viewport, plus the protruding elements. |
 | `clipped-element` | error | Text or controls partially cut off by a clip/scroll container or the viewport edge. |

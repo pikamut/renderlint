@@ -12,7 +12,7 @@ export const RULES: RuleInfo[] = [
     id: "clipped-descender",
     severity: "error",
     description:
-      "Detects glyph ascenders/descenders (g, y, p, q, j, f) clipped by a tight line box or an overflow:hidden/clip ancestor, using Canvas ink metrics.",
+      "Detects glyph ascenders/descenders (g, y, p, q, j, f) clipped by a tight line box or an overflow-y:hidden/clip ancestor, using Canvas ink metrics.",
     threshold: "ink bounds must sit inside the line box and clipping ancestors (1px tolerance)",
   },
   {

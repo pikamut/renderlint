@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Clipped descender overflow clip</title>
+  <style>
+    body {
+      margin: 40px;
+      background: #fff;
+      color: #111;
+      font-family: "Liberation Serif", "Times New Roman", Times, serif;
+    }
+    .clip {
+      overflow: clip;
+      height: 28px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+  </style>
+</head>
+<body>
+  <div class="clip" id="clip-ancestor">
+    <h1 id="clipped-heading">Typography gypsy</h1>
+  </div>
+</body>
+</html>
